@@ -1,0 +1,195 @@
+open()  {
+        open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)
+        file = masir file
+        mode = halat baz kardan {
+                                'r' = bayad file vojood dashte bashe
+                                    with open(file, "r") as f:
+                                        f.read(<index>)
+                                'w' = file ro misaze age bod pak va baz nevisi mikone
+                                    with open(file, "w") as f:
+                                        f.write("hello world!")
+                                'x' = * , age file bashe error mide
+                                'a' = neveshtan dar akhare file
+                                    with open(file, "a") as f:
+                                        f.write("hello world!")
+                                'b' = binary (ba baghie tarkib mishe)
+                                't' = halat matni (difalt)
+                                '+' = khandan va neveshtan ba ham
+                                }
+        buffering = control buffering {
+                                        0 = bedon buffer
+                                        1 = buffer khati
+                                        x > 1 = andaze bufffer be byte
+                                        -1 = buffer khodkar
+                                      }
+        encoding = be python migoyad chejori bute ro be string va bar aks tabdil konad{
+                                                                                        UTF-8 = taghriban hamechiz r oposhtibani mikonad
+                                                                                        }
+        errors = nahve raftar ba khata haye encoding
+        }
+os {
+    os.rename("old", "new")
+    os.remove("file")
+    os.replace("", "")
+    os.mkdir("")
+    os.makedirs("a/b/c")
+    os.removedirs("a/b/c")
+    os.listdir("")
+    os.getcwd() = directory hal hazer
+    os.chdir("/path")
+    os.stat("") = objecty bar asas etelaat ye file misaze {
+        st = os.stat("folder")
+        st.st_size ya st.st_ctime
+                                                            } 
+    os.walk(directory) = yek tuple 3 taii bar migardanad (root, dirs, files) ke ba halghe for estefade mishe {
+        for root(directory), dirs(folders), files in os.walk(directory):
+                                                                                                            }
+    path {
+        os.path.exists("file.txt") = aya vojood darad ya kheir
+        os.path.isfile("")
+        os.path.isdir("")
+        os.path.join("folder", "file.txt") = ghesmat haye mokhtalefe ro bar hasb system amel beham motasel mikonad
+        os.path.getsize("file.txt")
+        }
+    }
+shutil {
+    shutil.copy(source, destination)  : copy mohtava v mojavez hae file
+    shutil.copyfile(source, destination) : faghat mohtava copy mishe
+    shutil.copytree(source, destination) : kos poshe ro ba zir pooshe ha copy mikone agar (destination) ghablan vojood dashte bashe error mide (magar ba (dirs_exist_ok=True))
+    shutil.move(src, dst) : MOVE
+    shutil.rmtree(path) : remove poshe va tamam mohtava
+    shutil.make_archive("output_name", "zip", "folder_to_zip") : feshorde sazi
+    shutil.unpack_archive("output_name.zip", "destination_folder") : estekhraj
+    shutil.which("python") : masir barname dar haal ejra
+        }
+sys {
+    sys.argv : gereftan argoman haye khat farman (sys.argv[0] : hamishe name khode script hast)
+    sys.exit() : khoroj adi ba code 0
+    sys.exit(1) : khoroj ba code khata
+    sys.exit("error text") : chaap payam va khorooj ba code 1
+    sys.path : masir hai ke python tosh donbal madule migarde (sys.path.append("") : mishe azafe kard)
+    sys.stdout.reconfigure(encoding="utf-8") : khoroji estandard
+    sys.stdin.reconfigure(encoding="utf-8") : voroodi estandard
+    sys.platform : chap system aamel
+    sys.getsizeof(object) : gereftan size ye object
+    }
+argparse (sakht barname ba gereftan argument haye comand){
+    object = argparse.ArgumentParser(description="text") : sakht object
+    object.add_argument("-p", "--port", type=int, default=80, help="پورت (پیش‌فرض: 80)") : mesal sakht argument {
+        type="noe voroodi", default="meghdar pishfarz", required="aya ejbari bashe?(True)", choices="mahdood be list khas", help="matn rahnama", action="amal kard khas(store_true/false(baraye vaghti ke boodan ya nabbodan flag barayeman mohem ast))"    
+                                                                                                                }
+    args = parser.parse_args() : tajzie va tahlil arguman haye khat farman (args."name")
+        }
+subprocess {
+        subprocess.run(["cmd command", ...])
+        text=True => khoroji ra bejaye byte string barmigardane
+        check=True => agar dastoor ba khata bashad estesna "CalledProcessError" ejad mikone
+        
+            }
+urllib{
+    urllib.parse{
+                pass
+                }
+            }
+requests {
+        object = requests.get("example.com",
+        params=params(yek dictionary be name params hast ke parametr haye moshakhas shode ro toye URL ezafe mikone) => example.com/?user=user&pass=pass (GET)
+        data=data(an ra ba format application/x-www-form-urlencoded encode mikonad va dar body gharar migirad na URL) (POST)
+        headers=headers(dar bakhsh header HTTP gharar migirad))
+        object = requests.Session()
+        object.cookies.set("key", "value")
+        object.text : mohtava matni type str 
+        object.content : dade kham type bytes
+        }
+socket {
+        server(or client) = socket.socket(socket.AF_INET(IPv4)-AF_INET6(IPv6), socket.SOCK_STREAM(TCP)-SOCK_DGRAM(UTP))
+        server.setsockopt([level](socket.SOL_SOCKET(level omoomi marboot be khood socket)), [option](socket.SO_REUSEADDR(ejaze baraye REUSE kardane yek addr)), [value](1=on,0=off)) ==> ye seri option too level mokhtalef add mikone
+        server.bind(('IP', port)) ==> socket ra beyek ip va port motasel mikone
+        server.listen([max etesalat dar saf])
+        server.accept() => yek amaliat masdood konande ta zamani ke client be server motasel nashavad barname dar hamin khat motvaghef mishavad (yek tuple dotai bar migardanad => conn, addr = server.accpet()[conn = yek sockeet jadid baraye hamin atesal ba client, addr = addr va port client])
+        data = conn.recv([byte]) => taa max [byte] az dade haye client ra mikhanad
+        data.decode('utf-8') => baraye chap bayad decode shavad
+        conn.send("[massage]".encode('utf-8')) => az server be client mifreste
+        conn(client).close() => dc shodan ba client
+        client.connect(('IP', port)) => etesal client be IP server
+        client.send(b'[massage]')
+        client.recv([byte]).decode()
+        }
+BeautifulSoup(bs4){
+        from bs4 import BeautifulSoup
+        Soup(object) = BeautifulSoup(URL(HTML code), "lxml")
+        Soup.{TAG}
+        Soup.{TAG}.text
+        Soup.{TAG}[{name}]
+        Soup.find(id="title").name => name header
+        Soup.find({name="title"}).name
+        Soup.find("header").find_parent("header")
+        Soup.find("header").find_next_sibling("header")
+        Soup.find(name="{TAG}", attrs={"key": "value"(chand ta mishe gozasht vali hame shart ha bayad bar garar bashe)}, recursive=True(default=True => hame farzandan ro search mikone age False bashe faghad farzandan mostaghim ro), string={mohtava matni yek tag ro search mikone}, **kwargs(mian bor attrs: class_="text", id="main", href="URL")) ==> avalin tataabogh ya None
+        Soup.find_all() ==> listi bar hasb hame
+        }
+ipaddress {
+        netmask = str(ipaddress.ip_network("IPv4", strict=False))
+        }
+re{
+        re.search(pattern, text): اولین تطابق در هر جای رشته را برمی‌گرداند (یا None)
+        re.match(pattern, text): فقط تطابق از ابتدای رشته
+        re.fullmatch(pattern, text): کل رشته باید با الگو بخواند
+        re.findall(pattern, text): لیست همه‌ی تطابق‌ها
+        re.finditer(pattern, text): iterator از شیءهای match
+        re.sub(pattern, repl, text): جایگزینی
+        re.split(pattern, text): تقسیم رشته با الگو
+        re.compile(pattern): کامپایل الگو برای استفاده‌ی مکرر
+        pattern {
+            .	هر کاراکتر (به جز newline)
+            \d / \D	رقم / غیررقم
+            \w / \W	حرف، رقم یا _ / مخالف آن
+            \s / \S	فاصله / غیرفاصله
+            ^ / $	ابتدا / انتهای رشته
+            * + ?	صفر یا بیشتر / یک یا بیشتر / صفر یا یک
+            {n,m}	بین n تا m بار تکرار
+            [abc]	یکی از کاراکترهای داخل براکت
+            (...)	گروه
+            a|b	a یا b
+        }
+        flags{
+            re.I (IGNORECASE): نادیده گرفتن بزرگی و کوچکی حروف
+            re.M (MULTILINE): ^ و $ برای هر خط
+            re.S (DOTALL): . شامل newline هم بشود
+            re.X (VERBOSE): امکان نوشتن الگو با فاصله و کامنت
+        }
+    }
+scapy {
+        pkt = PART1 / PART2 / ...
+        pkt[PART1].ttl
+        *fuzz(PARTx(...)) = fuzzing 
+        *sniff(iface="interface(eth0)", count="count",
+            filter="Berkeley packet filter", prn="function(lambda)",
+            store="storage(true/false)", timeout="timre shonood",
+            ifilter="filteri ke true/false bar migardanad", stop_filter="tabei ke true shavad shonood stop mishe",
+            offline="")
+        sr_loop() = ersal tekrari ba fasel zamani
+        //////
+        AS_resolver, traceroute(), res.graph(),arping() *******optional*******
+        /////
+        wrpcap("out.pcap", pkt) => zakhire ba format pcap sazgar ba wireshark
+        pkt = rdpcap("in.pcap") => khondane ba format pcap sazgar ba wireshark
+        target_mac = getmacbyip(target_ip)
+        send = layer 3 (Network), hich pasokhi daryaft nemikonad , header layer 2(ethernet) ro bar asas routing table por mikone
+        sendp = layer 2 (data link), hich pasokhi daryaft nemikonad , header layer 2 ro bayad besazid 
+        sr = layer 3 (Network), montazer pasokh mimone , khoroji ye joft (answered, unanswered) bar mogardone (chand packet va chand pasokh)
+        sr1 = layer 3 (Network), faghad avalin pasokh ro barmigardone (baraye vaghti ke faghat yek pasokh mikhaym)
+        srp = hamon (sr) vali dar layer 2
+        srp1 = hamonm (sr1) vali dar layer 2
+        send(..., loop=x) => Dos testing
+        pkt.show() = show
+        pkt.summary() = show kholase
+        RandMAC() = yek addr mac random misaze
+        conf.checkIPaddr = False => hengam ersal pasokh ip dst ro ba ip darkhasti check nakonad 
+        SAKHT PROTOCOL SEFARESHI:
+            class MyProto(pkt):
+                name = "MyProto"
+                ...
+
+        
+        }
