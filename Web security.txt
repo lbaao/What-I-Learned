@@ -70,5 +70,33 @@ Space	%20
 ?    	%3F
 #   	%23
 +   	%2B
-
-hello world
+------------------
+Fingerprinting:
+    HTTP Headers:
+        {curl,}
+    HTML Source:
+        {Inspect,}
+    Linux Tools:
+        WhatWeb(scan)
+            -a 1	Stealthy / Passive (پیش‌فرض)
+            -a 3	Aggressive	اگر افزونه‌ای در سطح ۱ تطابق پیدا کند، چند درخواست اضافی برای تأیید نسخه دقیق می‌فرستد
+            -a 4	Heavy	تست‌های تهاجمی همه افزونه‌ها روی هر URL اجرا می‌شود؛ بسیار کند و پر سر و صدا
+---------------------------
+robots.txt:
+{
+User-agent: *
+Disallow: /admin/
+Disallow: /private/
+}
+sitemap.xml:
+{
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset>
+    <url>
+        <loc>https://example.com/</loc>
+    </url>
+    <url>
+        <loc>https://example.com/about</loc>
+    </url>
+</urlset>
+}
