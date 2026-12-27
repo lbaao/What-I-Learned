@@ -1,0 +1,73 @@
+nslookup IP
+# show domain
+nslookup domain
+# show IP
+set type=A (IPv4)
+set type=AAAA (IPv6)
+set type=NS (name server)
+set type=PTR (reverse DNS lookup)
+set type=ANY (All(have bug))
+set type=MX (server email)
+set type=CNAME (nick name domain)
+
+dig <type> <ip/or/domain>
+# etelaat dns ye domain 
+dig axfr <domain>
+# zone transfer
+
+host <domain>
+# IP
+
+dnsrecon -d <domain> -D /usr/share/wordlists/dnsmap.txt(list pishvand) -t brt(noe scan)
+
+#Method	| کاربرد |
+GET	دریافت اطلاعات
+POST	ارسال داده یا ایجاد منبع
+PUT	ایجاد یا جایگزینی یک منبع
+PATCH	اصلاح بخشی از یک منبع
+DELETE	درخواست حذف منبع
+HEAD	دریافت Headerهای پاسخ
+OPTIONS	دریافت اطلاعات درباره گزینه‌های ارتباطی
+-----------
+MIME Type	کاربرد
+text/html	صفحات HTML
+text/plain	متن ساده
+application/json	داده JSON
+application/xml	داده XML
+image/png	تصویر PNG
+application/pdf	فایل PDF
+-------------
+Header	                    کاربرد          محل معمول
+Host	                    Request         	تعیین Host
+User-Agent	                Request         	اطلاعات Client
+Accept          	        Request         	نوع محتوای قابل قبول
+Content-Type	            Request/Response	نوع Body (MIME type)
+Content-Length	            Request/Response	اندازه Body
+Cookie	                    Request	            ارسال Cookie
+{
+Expires	    زمان انقضای Cookie
+Max-Age	    مدت اعتبار Cookie بر حسب ثانیه
+Domain  	دامنه‌های مجاز برای ارسال Cookie
+Path	    مسیرهای مجاز
+Secure  	ارسال Cookie فقط روی ارتباط امن HTTPS
+HttpOnly	جلوگیری از دسترسی مستقیم JavaScript به Cookie
+SameSite	کنترل ارسال Cookie در درخواست‌های Cross-Site
+}
+Set-Cookie	                Response        	تنظیم Cookie
+Authorization	            Request         	اطلاعات احراز هویت
+Origin	                    Request	            مبدأ درخواست
+Referer	                    Request	            آدرس ارجاع‌دهنده
+Location	                Response	        مقصد Redirect
+Cache-Control           	Request/Response	سیاست Cache
+Content-Security-Policy	    Response	        محدودیت منابع
+Strict-Transport-Security   Response	        الزام استفاده از HTTPS
+X-Content-Type-Optoins      Response            از برخی رفتار های ناامن در تفسیر محتوا جلوگیری کند
+-----------------
+کاراکتر	شکل Encode شده
+Space	%20
+&	    %26
+=	    %3D 
+?    	%3F
+#   	%23
++   	%2B
+
