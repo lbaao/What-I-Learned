@@ -76,7 +76,8 @@ Fingerprinting:
         {curl,}
     HTML Source:
         {Inspect,}
-    Linux Tools:
+    Tools:
+        Wappalyzer(Chrome Extension)
         WhatWeb(scan)
             -a 1	Stealthy / Passive (پیش‌فرض)
             -a 3	Aggressive	اگر افزونه‌ای در سطح ۱ تطابق پیدا کند، چند درخواست اضافی برای تأیید نسخه دقیق می‌فرستد
