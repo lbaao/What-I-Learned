@@ -1,0 +1,86 @@
+netmask -r <ip>/CIDR
+# مشاهده محدوده CIDR
+
+nmap flags
+{
+    -v == افزایش جزییات در حین اسکن
+    -vv == جزییات بیشتر مثل پورت در حال نمایش 
+    -vvv == جزییات بیشتر مناسب برای دیباگ
+    -sS == SYN Stealth # اسکن نیمه باز سریع و مخفی
+    -sT == TCP Connect # اتصال کامل 3 مرحله ای
+    -sU == UDP Scan # اسکن پورت های UDP (کند)
+    -sA == ACK Scan # تشخیص فیلتر بودن پورت(نه باز یا بسته بودن)
+    -sW == Window Scan # مشابه ACK (اما با تشخیص باز یا بسته بودن)
+    -sM == Maimon Scan # ارسال FIN/ACK (بسیار خاص)
+    -sN == Null Scan # TCP بدون هیچ فلگ 
+    -sF == FIN Scan # FIN فقط فلگ (تشخیص باز یا بسته بودن پورت)
+    -sX == Xmas Scan # FIN,PSH,URG فلگ های 
+    -sY == SCTP INIT # اسکن پروتکل SCTP
+    -sZ == SCTP COOKIE-ECHO # SCTP اسکن پیشرفته
+    -sO == IP Protocol Scan # تشخیص پروتکل های آی پی پشتیبانی شده
+    -sL == List Scan # فقد لیست بدون اسکن
+    -sn == Ping Scan # فقد تشخیص میزبان های فعال (بدون اسکن پورت)
+    -Pn == No ping # فرض بر روشن بودن همه هاست ها
+    -PS == TCP SYN Ping # به پورت مشخص SYN (با پینگ)
+    -PA == TCP ACK Ping # به پورت مشخص ACK (با پینگ)
+    -PU == UDP Ping # به پورت مشخص UDP  (با پینگ)
+    -PR == ARP Ping # ARP با پینگ (فقد شبکه محلی و سریع)
+    -PE == ICMP Echo # پینگ کلاسیک با ICMP type 8
+    -PP == ICMP Timestamp # پینگ با Timestamp
+    -PM == ICMP netmask # netmask request با پینگ
+    -PO == IP Protocol Ping # پینگ با پروتکل آی‌پی مشخص
+    -p # اسکن یه پورت مشخص | nmap -p <port> <ip>
+    -p- # اسکن همه پورت ها
+    --open # نمایش پورت های با وضعیت open
+    -O == OS Detection # تشخیص سیستم عامل
+    -T0 # IDS بسیار کند
+    -T1 # مخفی کارانه 
+    -T2 # کم مصرف
+    -T3 # عادی 
+    -T4 # سریع 
+    -T5 # بسیار سریع (حالت پیشفرض)
+    -iL # اسکن از روی فایل لیست اهداف (nmap -iL <target.txt>)
+    --min-rate <n> # حداقل بسته در ثانیه
+    --max-rate <n> # حداکثر بسته در ثانیه
+    --max-retries <n> # تعداد دفعات ارسال مجدد پروب
+    --scan-delay <time> # مکس بین ارسال هر پروب
+    -sC # اسکریپت دیفالت
+    --script <name> # اسکریپت خاص
+    Scripts{
+        safe: بدون تأثیر منفی روی هدف 
+        intrusive: ممکن است باعث اختلال شود 
+        vuln: جستجوی آسیب‌پذیری‌ها 
+        exploit: تلاش برای بهره‌برداری از آسیب‌پذیری 
+        auth: بررسی دور زدن احراز هویت 
+        brute: حملات بروت‌فورس 
+        discovery: کشف اطلاعات بیشتر از سرویس‌ها 
+        smb-os-discovery: چک کردن اینکه SMB وجود دارد
+        smb-enum-shares: دیدن فایل های شیر شده
+        سرچ کامل برای اسکریپت ها: ls /usr/share/nmap/Scripts | grep <script name>
+            }
+    firewall/IDS Evasion{
+        -f # تکه کردن بسته ها
+        --mtu <size> # تنظیم حداکثر واحد انتقال(مضرب 8)  
+        -D <decoy1,decoy2,...> # ایجاد آیپی جعلی
+        -S <IP> # جعل آیپی مبدا (در صورت ARP poisoning جواب میده)
+        -e <interfaces> # استفاده از اینترفیس مشخص 
+
+        -g / --source-port <port> # استفاده از پورت مشخص مبدا
+        --proxies <URL> # اسکن از طریق پروکسی 
+        --data-string <string> # اضافه کردن رشته مشخص به بسته
+        --ip-option <option> # اضافه کردن گزینه های ip
+        --ttl <value> # تنظیم TTL
+        --spoof-mac <MAC/prefix/vendor>
+        --badsum # ارسال بسته با چک سام اشتباه
+        --adler32 # الگوریتم Adler-32
+    }
+    -oN <file> # normal output
+    -oX <file> # XML output
+    --packet-trace # نمایش بسنه های ارسالی و دریافتی 
+    --iflist # نمایش اینترفیس ها و مسیر سیستم
+    --resume <file> # ادامه اسکن ناتمام از فایل خروجی
+    --stats-every <time> # نمایش آمار پیشرفتن هر t ثانیه
+    -A # -O,-sV, -sC,--traceroute فعال سازی همزمان
+    -6 # اسکن با IPv6
+
+}
