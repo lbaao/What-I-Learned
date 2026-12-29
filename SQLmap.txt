@@ -1,0 +1,39 @@
+
+-u	مشخص کردن URL هدف
+-r	خواندن درخواست HTTP از فایل
+-m	خواندن چند هدف از فایل
+-d	اتصال مستقیم به Database
+-l	خواندن لاگ درخواست‌های Proxy
+این دسته برای تنظیم درخواست HTTP استفاده می‌شود.
+--data	ارسال اطلاعات در POST
+--cookie	تعیین Cookie
+-H	اضافه کردن HTTP Header
+-A	تعیین User-Agent
+-X	تعیین HTTP Method
+--level
+سطح و گستره تست‌های تشخیص را مشخص می‌کند.
+مقادیر آن از 1 تا 5 هستند.
+--risk
+میزان ریسک تست‌هایی را که SQLmap انجام می‌دهد مشخص می‌کند.
+مقادیر آن از 1 تا 3 هستند.
+--batch	استفاده از پاسخ‌های پیش‌فرض به‌جای پرسیدن سؤال
+--threads	تعیین تعداد درخواست‌های هم‌زمان
+--timeout	تعیین زمان انتظار پاسخ
+--retries	تعداد تلاش مجدد در صورت خطا
+-v	تعیین میزان جزئیات خروجی
+--proxy	استفاده از Proxy
+--flush-session	پاک کردن اطلاعات Session ذخیره‌شده برای هدف
+--dbs: بعد از پیدا کردن تزریق، لیست دیتابیس‌ها را دربیاورد
+-D <database> : faghad roye database kar kon 
+-T <table> : faghad jadval table ro hadaf begir
+--columns : list sotoon ro begir
+--tables : list jadval ro begir
+--dump : mohtava kamel jadval ro begir
+
+--technique <x>
+UNION (U)	 خیلی سریع  	مستقیم داده را در پاسخ صفحه می‌آورد؛ بهترین گزینه برای دامپ کامل جدول‌ها	نیاز به تعداد ستون مشخص و اینکه خروجی در صفحه نمایش داده شود	  --technique=U --dump -D dvwa -T users
+Error-based (E)	 سریع          	داده را از طریق پیام خطای دیتابیس بیرون می‌کشد	نیاز به اینکه خطاها به کاربر نمایش داده شوند؛ برای حجم زیاد داده مناسب نیست	          --technique=E --dump -D dvwa -T users
+Boolean-based blind (B)	 کند	با تفاوت پاسخ true/false داده را بیت‌به‌بیت حدس می‌زند	برای دامپ داده‌های زیاد بسیار کند است؛ نیاز به پایدار بودن پاسخ صفحه دارد	           --technique=B --dump -D dvwa -T users
+Time-based blind (T)	 خیلی کند	با تأخیر عمدی (SLEEP) وجود تزریق را تأیید و داده را استخراج می‌کند	کندترین روش؛ اما زمانی که هیچ خروجی در صفحه نیست هم کار می‌کند	--technique=T --dump -D dvwa -T users
+Stacked queries (S)	متوسط	امکان اجرای دستورات اضافی (مثل INSERT/UPDATE/DROP یا INTO OUTFILE) را می‌دهد	به تنظیمات درایور دیتابیس بستگی دارد و همیشه ممکن نیست	          --technique=S --sql-query="..."
+Inline/OOB (Q)	متوسط	برای exfiltration از طریق کانال‌های خارج از باند (DNS، HTTP) یا خواندن فایل با LOAD_FILE()	نیاز به تنظیمات شبکه‌ای و گاهی دسترسی بالاتر	            --technique=Q --file-read="/etc/passwd"
