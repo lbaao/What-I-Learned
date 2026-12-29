@@ -1,0 +1,109 @@
+pwd
+# My result: /home/kinsta/Documents/linux-commands
+
+ls
+# che file hai hast dar on directory
+
+cp aval.txt dowom.txt
+# copy aval with dowom in same dir
+cp -r dir_to_copy/ new_copy_dir/
+
+rm file_to_copy.txt
+# remove
+rm -r dir_to_remove
+# remove empty dir
+rm -rf dir_with_content_to_remove/
+# remove dir with what is taht in
+
+mv
+# move or rename
+
+ps -aux
+# task manager
+
+shutdown now
+shutdown 20:40
+# shutdown in time
+shutdown -c
+# shutdown Cancel
+
+cat file.txt
+# show file
+cat > test.txt
+# make new file
+cat >> test.txt
+# add in end of file 
+cat source.txt > copy.txt
+# copy file
+
+kill 533494
+# save before kill
+kill -9 1234
+
+kill firefox
+# end task
+
+shred file_to_shred.txt
+# full file with shity codes deleted
+shred -u file_to_shred.txt
+# Delete from every were
+
+grep "new" long.txt
+# search for "<>"
+greb -i "" long.txt
+# hasas be horof kochak bozorg nist
+
+<wget <URL>>?
+
+find
+# show everything in directory
+find -type <>
+# find special type
+find -name ""
+# find name
+
+# permition
+# XWWW-YYY-ZZZ
+# X- type of file
+# W- permition user
+# Y- permition groupe
+# Z- permition odder user
+
+chmod +x script 
+# Add permition
+
+sudo -s
+# Root user
+
+whoami
+# echo user u in
+
+which
+# check installation
+
+service <app> status/start/stop
+# check service
+
+nano /etc/proxychains4.conf
+# switch proxy
+
+    {
+    nano /etc/resolvconf/resolv.conf.d/base
+    # write this: nameserver <IP>
+    nano /etc/network/interfaces
+    # dns-nameserver <IP>
+    cat /etc/resolv.conf
+    # check Dns
+    }
+# Add Dns
+
+about:config
+#search in firefox
+{
+    media.peerconnection.enabled == false
+    # jelogiri az nasht IP
+    network.proxy.socks_remote_dns == true
+    # estefade az proxy socks
+}
+
+
